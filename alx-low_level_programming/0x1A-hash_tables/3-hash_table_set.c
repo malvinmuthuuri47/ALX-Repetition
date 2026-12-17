@@ -1,10 +1,18 @@
 #include "hash_tables.h"
 
+/**
+ * hash_table_set - function that adds an element to the hash table
+ *
+ * @ht: hash table to add/update the key/value
+ * @key: key
+ * @value: value associated with the key
+ *
+ * Return: 1 on success, 0 otherwise
+ */
 int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 {
 	unsigned long int index;
-	hash_node_t *new_node;
-	hash_node_t *current;
+	hash_node_t *new_node, *current;
 	char *new_value;
 
 	if (ht == NULL || key == NULL || value == NULL || ht->size == 0)
@@ -18,23 +26,19 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 		if (strcmp(current->key, key) == 0)
 		{
 			new_value = strdup(value);
-			if (new_value == NULL) return (0);
-
+			if (new_value == NULL)
+				return (0);
 			free(current->value);
 			current->value = new_value;
-
 			return (1);
 		}
-
 		current = current->next;
 	}
-
 	new_node = malloc(sizeof(hash_node_t));
-	if (new_node == NULL) return (0);
-
+	if (new_node == NULL)
+		return (0);
 	new_node->key = strdup(key);
 	new_node->value = strdup(value);
-
 	if (new_node->key == NULL || new_node->value == NULL)
 	{
 		free(new_node->key);
